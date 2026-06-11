@@ -1,0 +1,31 @@
+import time
+
+class Fazenda:
+    def __init__(self, nome):
+        self.nome = nome
+        self.producao_toneladas = 0
+        self.saude_solo = 100        # Começa em 100%
+        self.recursos_hidricos = 100 # Começa em 100%
+
+    def plantar_convencional(self):
+        """Foca apenas na produção máxima, ignorando o impacto ambiental."""
+        if self.saude_solo <= 10 or self.recursos_hidricos <= 10:
+            print("❌ ALERTA: Recursos naturais esgotados! A terra não produz mais.")
+            return
+
+        self.producao_toneladas += 40
+        self.saude_solo -= 25
+        self.recursos_hidricos -= 30
+        print(f"🚜 [{self.nome}] Plantio Convencional: Alta produção, mas alto impacto ambiental.")
+
+    def plantar_sustentavel(self):
+        """Usa rotação de culturas, irrigação inteligente e controle biológico."""
+        if self.saude_solo <= 10 or self.recursos_hidricos <= 10:
+            print("❌ ALERTA: Recursos naturais esgotados! A terra precisa de anos para se recuperar.")
+            return
+
+        self.producao_toneladas += 25
+        self.saude_solo += 5  # Práticas como adubação verde ajudam a recuperar o solo
+        self.recursos_hidricos -= 10 # Irrigação por gotejamento economiza água
+        
+        # Garante que a saúde do solo não passe de 100%
